@@ -21,7 +21,7 @@ if (!PD.q.get('state') && PD.state === 'main' && (PD.seller.get('torob') || {}).
 <div class="app">
 
   <header class="topbar">
-    <a class="icon-btn" href="../journeys.html" aria-label="نقشه مسیرها"><span><i data-i="back" class="ic-20"></i></span></a>
+    <span class="slot"></span>
     <h1>روش‌های پرداخت</h1>
     <span class="slot"></span>
   </header>
@@ -46,26 +46,17 @@ if (!PD.q.get('state') && PD.state === 'main' && (PD.seller.get('torob') || {}).
       <div class="li" id="row-torob">
         <span class="icon-chip mint"><i data-i="percent" class="ic-20"></i></span>
         <span class="grow"><span class="t">ترب‌پی</span><br><span class="d" data-show="main alloff">خرید در چهار قسط. هنوز وصل نشده.</span><span class="d" data-show="torob">وصل است. خریدار ترب‌پی را هم می‌بیند.</span></span>
-        <a class="btn btn-secondary auto" data-show="main alloff" style="min-height:44px; padding:0 16px; font-size:var(--pd-fs-sm)" href="#" onclick="event.preventDefault();PD.toast('در این نمونه مسیر دیجی‌پی فعال است.','info');return false">اتصال</a>
+        <span class="t-meta" data-show="main alloff">غیرفعال</span>
         <label class="switch" data-show="torob"><input type="checkbox" id="m-torob" aria-label="ترب‌پی" checked><i></i></label>
       </div><div class="li" id="row-dp">
         <span class="icon-chip mint"><i data-i="percent" class="ic-20"></i></span>
         <span class="grow"><span class="t">دیجی‌پی</span><br><span class="d">خرید در چهار قسط. هنوز وصل نشده.</span><span class="d">وصل است. خریدار دیجی‌پی را هم می‌بیند.</span></span>
         <a class="btn btn-secondary auto" style="min-height:44px; padding:0 16px; font-size:var(--pd-fs-sm)" href="s-digipay-01.html" id="dp-link">اتصال</a>
-        <label class="switch"><input type="checkbox" id="m-digipay" aria-label="دیجی‌پی" checked><i></i></label>
+        <label class="switch"><input type="checkbox" id="m-digipay" aria-label="دیجی‌پی"><i></i></label>
       </div>
     </section>
 
-    <h2 class="sec-label">دموی دیجی‌پی</h2>
-<section class="glass list">
-<a class="li" href="b-demo.html?state=product&demo=buyer"><span class="icon-chip plain"><i data-i="cart" class="ic-20"></i></span><span class="grow"><span class="t">خرید از نگاه مشتری</span><br><span class="d">با فرض فعال بودن دیجی‌پی</span></span><i data-i="chev" class="chev ic-18"></i></a>
-<a class="li" href="s-digipay-01.html?state=main"><span class="icon-chip plain"><i data-i="refresh" class="ic-20"></i></span><span class="grow"><span class="t">مرور مراحل اتصال</span></span><i data-i="chev" class="chev ic-18"></i></a>
-</section><h2 class="sec-label">بیشتر</h2>
-    <section class="glass list">
-      <!-- 2026-12-16 full QA (Q28, owner question, option a): hidden until «فروش قسطی با اعتبار خودم» can really be turned on; remove hidden to show it again -->
-      <a class="li" href="#" onclick="event.preventDefault();PD.toast('در این نمونه مسیر دیجی‌پی فعال است.','info');return false" hidden><span class="icon-chip plain"><i data-i="percent" class="ic-20"></i></span><span class="grow"><span class="t">فروش قسطی با اعتبار خودم</span><br><span class="d">خاموش</span></span><i data-i="chev" class="chev ic-18"></i></a>
-      <a class="li" href="#" onclick="event.preventDefault();PD.toast('در این نمونه مسیر دیجی‌پی فعال است.','info');return false"><span class="icon-chip plain"><i data-i="link" class="ic-20"></i></span><span class="grow"><span class="t">لینک پرداخت</span><br><span class="d">دریافت مبلغ دلخواه با یک لینک</span></span><i data-i="chev" class="chev ic-18"></i></a>
-    </section>
+    
 
     <p class="t-meta">برای یک محصول می‌توانید قسطی را جدا خاموش کنید («فقط نقدی» در صفحهٔ محصول).</p>
   </main>

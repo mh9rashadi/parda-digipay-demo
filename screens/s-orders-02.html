@@ -23,7 +23,7 @@ if (!/^(main|late|inst|shipped|delivered|cancelled|notfound|loading)$/.test(PD.s
 </head>
 <!-- S-ORDERS-02 · جزئیات سفارش (pushed page) with S-ORDERS-03 ثبت ارسال, S-ORDERS-04 برچسب ارسال, S-ORDERS-05 لغو سفارش as sheets.
      Orders v2 (redesign/orders-v2/SPEC.md, 2026-12-09).
-     states: main = در انتظار ارسال (DEMO-01) · late = دیرکرد ارسال (SC-7K2MQD) · inst = در انتظار ارسال, paid by instalment (SC-9H3LWA)
+     states: main = در انتظار ارسال (SC-4T9XBN) · late = دیرکرد ارسال (SC-7K2MQD) · inst = در انتظار ارسال, paid by instalment (SC-9H3LWA)
              shipped (SC-2P8RVC) · delivered (SC-6D1FJE) · cancelled (SC-5B7GZK) · notfound · loading
      There is no «waiting for address» state: a buyer always enters the address at checkout.
      params: ?o=<key> shows another order in the chosen state (used after «ثبت ارسال»: ?state=shipped&o=main&c=پست&tr=…&eta=…)
@@ -51,7 +51,7 @@ if (!/^(main|late|inst|shipped|delivered|cancelled|notfound|loading)$/.test(PD.s
     <div class="banner" data-show="main inst"><i data-i="truck"></i><div>این سفارش منتظر ارسال توست. تا <b class="js-due"></b> ارسالش رو ثبت کن.<span data-show="inst"><br>خریدار قسطی پرداخت کرده.</span></div></div>
     <div class="banner err" data-show="late"><i data-i="clock"></i><div><b>دیرکرد ارسال.</b> موعد ارسال این سفارش <span class="js-due"></span> بود. همین امروز ارسالش رو ثبت کن.</div></div>
     <div class="banner ok" data-show="shipped"><i data-i="check"></i><div class="stack" style="gap:8px; align-items:flex-start"><span><b>ارسال ثبت شد.</b> پیام آماده رو برای خریدار بفرست.</span><button class="btn btn-secondary sm" data-sheet-open="sheet-msg" id="btn-msg"><i data-i="send" class="ic-16"></i>پیام آماده برای خریدار</button></div></div>
-    <div class="banner ok" data-show="delivered"><i data-i="check"></i><div class="stack" style="gap:8px; align-items:flex-start"><span>سفارش تحویل شد و مبلغش به تراز سلام‌پی شما اضافه شد.</span><a class="btn btn-secondary sm" href="#" onclick="event.preventDefault();PD.toast('در این نمونه مسیر دیجی‌پی فعال است.','info');return false"><i data-i="wallet" class="ic-16"></i>کیف پول و تسویه</a></div></div>
+    <div class="banner ok" data-show="delivered"><i data-i="check"></i><div class="stack" style="gap:8px; align-items:flex-start"><span>سفارش تحویل شد و مبلغش به تراز سلام‌پی شما اضافه شد.</span><a class="btn btn-secondary sm" href="#" onclick="event.preventDefault();PD.toast('این سرویس در حال حاضر در دسترس نیست.','info');return false"><i data-i="wallet" class="ic-16"></i>کیف پول و تسویه</a></div></div>
     <div class="banner" data-show="cancelled"><i data-i="info"></i><div id="cn-reason"><b>این سفارش لغو شد.</b> مبلغ از طرف پردا به خریدار برگردانده می‌شود؛ لازم نیست کاری انجام بدی.<br>دلیل لغو: درخواست خریدار</div></div>
 
     <!-- 2. progress -->
@@ -123,7 +123,7 @@ if (!/^(main|late|inst|shipped|delivered|cancelled|notfound|loading)$/.test(PD.s
         <div class="kv" data-show="cancelled"><span class="k">بازگشت مبلغ به خریدار</span><span class="v" id="p-back"></span></div>
         <div class="kv" data-show="cancelled"><span class="k">جمع</span><span class="v">۰ تومان</span></div>
       </div>
-      <p class="t-meta" data-show="main late inst shipped delivered">پول این سفارش به تراز سلام‌پی شما واریز شد. <a class="link inline" href="#" onclick="event.preventDefault();PD.toast('در این نمونه مسیر دیجی‌پی فعال است.','info');return false">برداشت به حساب بانکی</a></p>
+      <p class="t-meta" data-show="main late inst shipped delivered">پول این سفارش به تراز سلام‌پی شما واریز شد. <a class="link inline" href="#" onclick="event.preventDefault();PD.toast('این سرویس در حال حاضر در دسترس نیست.','info');return false">برداشت به حساب بانکی</a></p>
     </section>
 
     <button class="btn btn-danger" data-show="main late inst" data-sheet-open="sheet-cancel" id="btn-cancel">لغو سفارش</button>
@@ -258,19 +258,19 @@ document.addEventListener('pd-ready', function () {
   var J = function (off, f) { return PD.jdate(off, f); };
   var rng = function (a, b) { var x = PD.jparts(a), y = PD.jparts(b); return x.m === y.m ? PD.fa(x.d) + ' تا ' + J(b) : J(a) + ' تا ' + J(b); };
   var O = {
-    main: { code: 'DEMO-01', title: 'شال نخی بهاره', n: 2, unit: 480000, attr: 'مدل: بدون مدل', pcode: 'کد محصول: ۲۱۴', img: 'b', method: 'نقدی', name: 'خریدار نمونه', phone: '—', addr: 'نشانی نمونهٔ تحویل', zip: '—', at: [J(0, 'n'), '۰۹:۴۰'], paid: J(0), due: J(2), tok: '' },
-    late: { code: 'SC-7K2MQD', title: 'کوله چرمی دست‌دوز', n: 1, unit: 1250000, attr: 'رنگ: قهوه‌ای', pcode: 'کد محصول: ۱۸۷', img: '', method: 'نقدی', name: 'خریدار نمونه', phone: '—', addr: 'نشانی نمونهٔ تحویل', zip: '—', at: [J(-4, 'n'), '۲۱:۱۵'], paid: J(-4), due: J(-2, 'dy'), tok: '' },
-    inst: { code: 'SC-9H3LWA', title: 'دستبند مهره‌ای', n: 1, unit: 210000, attr: 'مدل: بدون مدل', pcode: 'کد محصول: ۳۰۵', img: 'c', method: 'قسطی', name: 'خریدار نمونه', phone: '—', addr: 'نشانی نمونهٔ تحویل', zip: '—', at: [J(0, 'n'), '۱۳:۳۰'], paid: J(0), due: J(2), tok: '' },
-    shipped: { code: 'SC-2P8RVC', title: 'شال نخی بهاره', n: 1, unit: 480000, attr: 'مدل: بدون مدل', pcode: 'کد محصول: ۲۱۴', img: 'b', method: 'نقدی', name: 'خریدار نمونه', phone: '—', addr: 'نشانی نمونهٔ تحویل', zip: '—', at: [J(-2, 'n'), '۱۱:۰۵'], paid: J(-2), due: J(0), tok: '', carrier: 'پست', track: '—', eta: J(2, 'wdy'), range: rng(2, 3), sent: J(-2) },
-    delivered: { code: 'SC-6D1FJE', title: 'کیف دوشی کوچک', n: 1, unit: 890000, attr: 'مدل: بدون مدل', pcode: 'کد محصول: ۱۲۹', img: '', method: 'ترب‌پی', name: 'خریدار نمونه', phone: '—', addr: 'نشانی نمونهٔ تحویل', zip: '—', at: [J(-9, 'n'), '۱۰:۱۰'], paid: J(-9), due: J(-7), tok: '', carrier: 'تیپاکس', track: '—', eta: J(-6, 'wdy'), range: J(-6), sent: J(-8) },
-    cancelled: { code: 'SC-5B7GZK', title: 'کوله چرمی دست‌دوز', n: 1, unit: 1250000, attr: 'رنگ: مشکی', pcode: 'کد محصول: ۱۸۷', img: '', method: 'نقدی', name: 'خریدار نمونه', phone: '—', addr: 'نشانی نمونهٔ تحویل', zip: '—', at: [J(-12, 'n'), '۱۸:۰۰'], paid: J(-12), due: J(-10), tok: '', off: J(-11) }
+    main: { code: 'SC-4T9XBN', title: 'شال نخی بهاره', n: 2, unit: 480000, attr: 'مدل: بدون مدل', pcode: 'کد محصول: ۲۱۴', img: 'b', method: 'نقدی', name: 'گیرنده', phone: '—', addr: 'نشانی ذخیره‌شده', zip: '—', at: [J(0, 'n'), '۰۹:۴۰'], paid: J(0), due: J(2), tok: '' },
+    late: { code: 'SC-7K2MQD', title: 'کوله چرمی دست‌دوز', n: 1, unit: 1250000, attr: 'رنگ: قهوه‌ای', pcode: 'کد محصول: ۱۸۷', img: '', method: 'نقدی', name: 'گیرنده', phone: '—', addr: 'نشانی ذخیره‌شده', zip: '—', at: [J(-4, 'n'), '۲۱:۱۵'], paid: J(-4), due: J(-2, 'dy'), tok: '' },
+    inst: { code: 'SC-9H3LWA', title: 'دستبند مهره‌ای', n: 1, unit: 210000, attr: 'مدل: بدون مدل', pcode: 'کد محصول: ۳۰۵', img: 'c', method: 'قسطی', name: 'گیرنده', phone: '—', addr: 'نشانی ذخیره‌شده', zip: '—', at: [J(0, 'n'), '۱۳:۳۰'], paid: J(0), due: J(2), tok: '' },
+    shipped: { code: 'SC-2P8RVC', title: 'شال نخی بهاره', n: 1, unit: 480000, attr: 'مدل: بدون مدل', pcode: 'کد محصول: ۲۱۴', img: 'b', method: 'نقدی', name: 'گیرنده', phone: '—', addr: 'نشانی ذخیره‌شده', zip: '—', at: [J(-2, 'n'), '۱۱:۰۵'], paid: J(-2), due: J(0), tok: '', carrier: 'پست', track: '—', eta: J(2, 'wdy'), range: rng(2, 3), sent: J(-2) },
+    delivered: { code: 'SC-6D1FJE', title: 'کیف دوشی کوچک', n: 1, unit: 890000, attr: 'مدل: بدون مدل', pcode: 'کد محصول: ۱۲۹', img: '', method: 'ترب‌پی', name: 'گیرنده', phone: '—', addr: 'نشانی ذخیره‌شده', zip: '—', at: [J(-9, 'n'), '۱۰:۱۰'], paid: J(-9), due: J(-7), tok: '', carrier: 'تیپاکس', track: '—', eta: J(-6, 'wdy'), range: J(-6), sent: J(-8) },
+    cancelled: { code: 'SC-5B7GZK', title: 'کوله چرمی دست‌دوز', n: 1, unit: 1250000, attr: 'رنگ: مشکی', pcode: 'کد محصول: ۱۸۷', img: '', method: 'نقدی', name: 'گیرنده', phone: '—', addr: 'نشانی ذخیره‌شده', zip: '—', at: [J(-12, 'n'), '۱۸:۰۰'], paid: J(-12), due: J(-10), tok: '', off: J(-11) }
   };
   O.address = O.inst; // old ?o=address links
   var my = PD.seller.product();
   O.first = !PD.seller.own() ? O.late : Object.assign({}, O.late, { title: my.name, unit: my.price || 0, attr: 'مدل: بدون مدل', pcode: 'کد محصول: ' + my.code, img: my.img || '', at: [J(0, 'n'), '۱۰:۱۵'], paid: J(0), due: J(2) });   // 2026-12-18 owner decision (dates): placed today, 2 days to ship
   var LBL = { main: ['wait', 'در انتظار ارسال'], late: ['bad', 'دیرکرد ارسال'], inst: ['wait', 'در انتظار ارسال'], shipped: ['info', 'ارسال شده'], delivered: ['ok', 'تحویل شده'], cancelled: ['bad', 'لغو شد'] };
   var o = Object.assign({}, O[PD.q.get('o')] || O[st]);
-if(o.code==='DEMO-01' && localStorage.getItem('dp-paid')){
+if(o.code==='SC-4T9XBN' && localStorage.getItem('dp-paid')){
  o.method='دیجی‌پی';
  const pn=document.querySelector('#pay p.t-meta');if(pn)pn.textContent='تسویهٔ این سفارش را در پنل دیجی‌پی پیگیری کنید.';
  if(st==='shipped')localStorage.setItem('dp-track',PD.q.get('tr')||'ارسال شد');
@@ -323,7 +323,7 @@ if(o.code==='DEMO-01' && localStorage.getItem('dp-paid')){
   set('p-total', toman(total)); set('p-method', o.method); set('p-back', toman(total));
 
   // copy helpers
-  var trackUrl = new URL('b-demo.html?state=track',location.href).href;
+  var trackUrl = new URL('checkout.html?state=track',location.href).href;
   $('cp-code').addEventListener('click', function () { PD.copy(o.code, 'کد سفارش کپی شد.'); });
   $('cp-track') && $('cp-track').addEventListener('click', function () { PD.copy(o.track, 'کد رهگیری کپی شد.'); });
   var CP = { phone: [o.phone, 'موبایل خریدار کپی شد.'], addr: [o.addr, 'نشانی کپی شد.'], zip: [o.zip, 'کد پستی کپی شد.'] };
