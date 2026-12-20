@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>بررسی مسیرهای دیجی‌پی · پردا</title>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css">
+<script src="scope.js"></script><script src="app.js"></script>
+<style>
+.proto-bar{display:none!important}
+#filters{display:flex;gap:6px;flex-wrap:wrap}
+#filters button{border-radius:var(--pd-r-pill);min-height:44px;padding:0 13px;font:inherit;font-size:var(--pd-fs-sm);background:var(--pd-primary-tint);color:var(--pd-primary);border:0;cursor:pointer}
+#filters [aria-pressed=true]{background:var(--pd-primary-grad);color:white}
+#catalog .li{text-align:right;width:100%;cursor:pointer}
+#catalog .d{display:block;margin-top:4px}
+#catalog .sec-label{margin:18px 0 10px}
+#catalog .li .grow{min-width:0}
+</style></head>
+<body>
+<div class="app" id="list">
+<header class="topbar"><span class="slot"></span><h1>مسیرهای دیجی‌پی</h1><span class="slot"></span></header>
+<main class="app-main">
+<section class="glass card stack"><h2 class="t-2">کدام مسیر را بررسی می‌کنید؟</h2>
+<p class="t-sm c-2">هر مسیر در یک تب جدا باز می‌شود. برای تکرار، همین‌جا دوباره مسیر را انتخاب کنید. پاسخ دیجی‌پی شبیه‌سازی می‌شود و پرداختی انجام نمی‌شود.</p>
+<div id="filters" aria-label="فیلتر مسیرها"></div></section>
+<div id="catalog"></div>
+<a class="btn btn-secondary" href="journeys.html">مشاهدهٔ نقشهٔ ۲۵ سناریو</a>
+<a class="btn btn-ghost" href="./">ورود به پنل فروشنده</a>
+</main></div>
+<script src="flows.js"></script><script src="review.js"></script></body></html>
