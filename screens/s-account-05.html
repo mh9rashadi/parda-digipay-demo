@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-<head><script src="../scope.js?v=3"></script>
+<head><script src="../scope.js?v=4"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>پردا · روش‌های پرداخت</title>
@@ -88,6 +88,11 @@ document.addEventListener('pd-ready', function () {
   var dp=$('m-digipay'),st=localStorage.getItem('dp')||'',on=st==='on'||st==='off',ds=$('row-dp').querySelectorAll('.d');
   ds[0].hidden=on;ds[1].hidden=!on;dp.closest('label').hidden=!on;dp.checked=st==='on';
   if(st==='pending'){ds[0].textContent='در انتظار تأیید دیجی‌پی';$('dp-link').textContent='پیگیری';}
+  if(st==='fix'||st==='reject'){
+    ds[0].textContent=st==='fix'?'مدارک نیاز به اصلاح دارد.':'درخواست تأیید نشد.';
+    $('dp-link').textContent=st==='fix'?'اصلاح':'جزئیات';
+    $('dp-link').href='checkout.html?state='+st;
+  }
   if(on){$('dp-link').hidden=true;ds[1].textContent=dp.checked?'وصل است. خریدار دیجی‌پی را هم می‌بیند.':'وصل است. نمایش خاموش است.';}
   var init = function () { return [dp.checked,card.checked, bnpl.checked, torb ? torb.checked : null]; };
   var was = init();

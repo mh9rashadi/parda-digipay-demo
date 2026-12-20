@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-<head><script src="../scope.js?v=3"></script>
+<head><script src="../scope.js?v=4"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>پردا · دیجی‌پی</title>
 <link rel="stylesheet" href="../fonts.css?v=202612181859">
 <link rel="stylesheet" href="../tokens.css?v=202612181859"><link rel="stylesheet" href="../components.css?v=202612181859">
 <script src="../app.js?v=202612181859"></script>
-<script>if(!PD.q.get('state')){const st=localStorage.getItem('dp');if(st)PD.state=st==='pending'?'pending':'connected'}</script>
+<script>if(!PD.q.get('state')){const st=localStorage.getItem('dp');if(st==='pending')PD.state='pending';if(st==='on'||st==='off')PD.state='connected'}</script>
 <style>.proto-bar{display:none!important}</style>
 </head>
 <!-- S-TOROB-01…04 · دیجی‌پی. states: main = intro · yes (دارم، برای همین پیج) · web (دارم، برای سایتم) · no (ندارم) · pending (منتظر تأیید دیجی‌پی) · connected · refused · error · loading. sheet: sheet-have («فروشگاهتان در دیجی‌پی ثبت شده؟»), sheet-off (قطع اتصال).
@@ -18,15 +18,15 @@
 
   <header class="topbar" data-show="main loading">
     <a class="icon-btn" href="s-account-05.html" aria-label="بازگشت"><span><i data-i="back" class="ic-20"></i></span></a>
-    <h1>دیجی‌پی</h1><span class="slot"></span>
+    <h1>اتصال دیجی‌پی به پردا</h1><span class="slot"></span>
   </header>
   <header class="topbar" data-show="yes web no">
     <a class="icon-btn" href="s-digipay-01.html?sheet=sheet-have" aria-label="بازگشت"><span><i data-i="back" class="ic-20"></i></span></a>
-    <h1>دیجی‌پی</h1><span class="slot"></span>
+    <h1>اتصال دیجی‌پی به پردا</h1><span class="slot"></span>
   </header>
   <header class="topbar" data-show="pending connected refused error">
     <a class="icon-btn" href="s-account-05.html" aria-label="بازگشت"><span><i data-i="back" class="ic-20"></i></span></a>
-    <h1>دیجی‌پی</h1><span class="slot"></span>
+    <h1>اتصال دیجی‌پی به پردا</h1><span class="slot"></span>
   </header>
 
   <!-- ===== main: intro ===== -->
@@ -53,7 +53,7 @@
     <section class="glass card center" style="padding:32px 20px 24px; margin-top:8px">
       <div class="disc-result wait"><i data-i="hourglass"></i></div>
       <h2 class="t-2" style="margin-top:20px">منتظر تأیید دیجی‌پی</h2>
-      <p class="t-sm c-2" style="margin-top:6px">درخواست فروشگاه برای دیجی‌پی ارسال شد. نتیجهٔ بررسی را از همین صفحه پیگیری کنید.</p>
+      <p class="t-sm c-2" style="margin-top:6px">درخواست شما در دیجی‌پی ثبت شد. نتیجهٔ بررسی را از همین صفحه در پردا پیگیری کنید.</p>
     </section>
     <section class="glass card">
       <ol class="tl">
@@ -69,7 +69,7 @@
     <section class="glass card center" style="padding:32px 20px 24px; margin-top:8px">
       <div class="disc-result"><i data-i="check"></i></div>
       <h2 class="t-2" style="margin-top:20px">دیجی‌پی وصل شد</h2>
-      <p class="t-sm c-2" style="margin-top:6px">از اینجا می‌تونید نمایش دیجی‌پی در صفحهٔ پرداخت رو مدیریت کنید.</p>
+      <p class="t-sm c-2" style="margin-top:6px">اتصال فروشگاه به دیجی‌پی تأیید شد. حالا می‌تونید نمایش دیجی‌پی رو در پردا مدیریت کنید.</p>
     </section>
     <section class="glass list">
       <div class="li">
@@ -124,8 +124,8 @@
     <button class="btn btn-primary" data-sheet-open="sheet-have">فعال‌سازی دیجی‌پی<span class="disc"><i data-i="chev"></i></span></button>
     <p class="note">برای تکمیل ثبت‌نام به دیجی‌پی می‌روید.</p>
   </footer>
-  <footer class="dock" data-show="yes web no"><a class="btn btn-primary" href="checkout.html?state=partner">ادامه در دیجی‌پی<span class="disc"><i data-i="chev"></i></span></a></footer>
-  <footer class="dock" data-show="pending"><a class="btn btn-primary" href="s-digipay-01.html?state=connected">پیگیری درخواست<span class="disc"><i data-i="chev"></i></span></a><a class="btn btn-ghost" href="s-account-05.html">بازگشت به روش‌های پرداخت</a></footer>
+  <footer class="dock" data-show="yes web no"><a class="btn btn-primary" id="go-merchant" href="digipay.html?flow=merchant">ادامه در دیجی‌پی<span class="disc"><i data-i="chev"></i></span></a></footer>
+  <footer class="dock" data-show="pending"><a class="btn btn-primary" id="recheck-merchant" href="s-digipay-01.html?state=pending">پیگیری درخواست<span class="disc"><i data-i="chev"></i></span></a><a class="btn btn-ghost" href="s-account-05.html">بازگشت به روش‌های پرداخت</a></footer>
   <footer class="dock" data-show="connected"><a class="btn btn-primary" href="s-account-05.html">بازگشت به روش‌های پرداخت<span class="disc"><i data-i="chev"></i></span></a></footer>
   <footer class="dock" data-show="refused">
     <a class="btn btn-primary" href="s-digipay-01.html?sheet=sheet-have">اصلاح و تلاش دوباره<span class="disc"><i data-i="chev"></i></span></a>
@@ -146,8 +146,26 @@
 
 <script>
 const sw=document.getElementById('t-switch');
+const merchantState=() => sessionStorage.getItem('merchantResult');
+if(['yes','web','no'].includes(PD.state)){
+ const a=document.getElementById('go-merchant');
+ a.href='digipay.html?flow=merchant&kind='+PD.state;
+ a.addEventListener('click',()=>sessionStorage.setItem('merchantKind',PD.state));
+}
+if(PD.state==='pending'){
+ const check=document.getElementById('recheck-merchant');
+ check.addEventListener('click',e=>{
+  e.preventDefault();
+  const result=merchantState();
+  if(result==='connected')location.replace('s-digipay-01.html?state=connected');
+  else if(['fix','reject'].includes(result))location.replace('checkout.html?state='+result);
+  else PD.toast('دیجی‌پی هنوز نتیجهٔ بررسی را اعلام نکرده است.','info');
+ });
+}
 if(PD.state==='pending'&&!['on','off'].includes(localStorage.getItem('dp')))localStorage.setItem('dp','pending');
-if(PD.state==='connected'){
+if(PD.state==='connected'&&merchantState()!=='connected'&&!['on','off'].includes(localStorage.getItem('dp'))){
+ location.replace('s-account-05.html');
+}else if(PD.state==='connected'){
 sw.checked=localStorage.getItem('dp')!=='off';
 sw.onchange=()=>localStorage.setItem('dp',sw.checked?'on':'off');sw.onchange()}
 </script></body></html>
