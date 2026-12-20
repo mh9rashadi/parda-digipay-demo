@@ -1,5 +1,5 @@
 <!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>پردا</title>
-<script src="flows.js?v=4"></script>
+<script src="flows.js?v=5"></script>
 <script>
 const flow=flows.find(f=>f[0]===location.hash.slice(1))
 if(!flow)location.replace('review.html');
@@ -13,7 +13,7 @@ else{
  if(start==='pending'||dp==='pending'){temp.merchantKind='web';temp.merchantResult=outcome||'connected'}
  if(['month','low','apply','failed','unknown'].includes(outcome))temp.providerOutcome=outcome;
  sessionStorage.setItem('parda-dp-run-v3',JSON.stringify({localStorage:data,sessionStorage:temp}));
- const target=start==='gateway'?'digipay.html?flow=buyer':start==='settings'?'s-account-05.html':start==='order'?'s-orders-02.html':['yes','no','web','pending'].includes(start)?'s-digipay-01.html?state='+start:'checkout.html?state='+start;
+ const target=start==='branches'?'digipay.html?flow=merchant&kind=yes':start==='gateway'?'digipay.html?flow=buyer':start==='settings'?'s-account-05.html':start==='order'?'s-orders-02.html':['yes','no','web','pending'].includes(start)?'s-digipay-01.html?state='+start:'checkout.html?state='+start;
  location.replace('screens/'+target);
 }
 </script></html>

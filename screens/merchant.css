@@ -1,0 +1,96 @@
+.merchant{--navy:#000431;--gray:#f2f3f6;--sub:#74777c;--stroke:#d5d7dc;--blue:#1159fc;--soft:#e8eff9}
+#shell.merchant{max-width:550px;background:white;color:#14161a;font:14px/1.75 "Yekan Bakh",Estedad,Tahoma,sans-serif}
+.merchant header{padding:env(safe-area-inset-top) 16px 0;border:0;background:transparent}
+.merchant .bar{margin:0;display:grid;grid-template-columns:44px 1fr 44px;min-height:56px;gap:0}
+.merchant .bar h1{text-align:center;font-weight:600;font-size:16px;color:#383a40}
+.merchant .bar button{margin:0;display:grid;place-items:center;color:#090e27}
+.merchant .bar svg{width:19px;height:19px}
+.merchant main{padding:20px;gap:16px}
+.merchant h2,.merchant .heading h2{font-size:14px;font-weight:650}
+.merchant .heading p{font-size:12px}
+.merchant footer{border:none;position:static;gap:12px;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.merchant .action{font-size:15px;min-height:56px;border-radius:12px}
+.merchant .action.text{min-height:44px;font-size:13px}
+.merchant button:disabled{cursor:default;color:white;background:#b0b3bf}
+.merchant .panel{background:var(--gray);border:none;padding:16px;border-radius:16px}
+.merchant .panel .glyph{background:white}
+.merchant .panel.tint{background:var(--soft)}
+.merchant .panel.warning{background:#fff6e6}
+.merchant .line .glyph{width:32px;height:32px}.merchant .line .glyph svg{width:18px}
+.merchant .line b{font-size:14px}.merchant .line p{font-size:12px}
+.merchant .step{padding:8px 16px 0}
+.merchant .step div:first-child{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.merchant .step small{font-size:12px;color:var(--sub);font-weight:400}
+.merchant .progress{margin:12px 0 0}.merchant .progress span{height:6px;background:#c9cbd0}
+.merchant .progress span.on{background:var(--blue)}
+.merchant .note{padding:14px 16px;background:var(--gray);border-radius:18px;font-size:12px;line-height:1.95}
+.merchant .note b{font-size:12px;display:flex;align-items:center;gap:6px;color:#444;font-weight:500;margin-bottom:5px}
+.merchant .note svg{width:16px;height:16px;color:var(--blue)}
+.merchant .choice,.merchant .tool{display:flex;align-items:center;text-align:right;gap:9px;padding:0 16px;width:100%;min-height:60px;color:#151821;background:var(--gray);border-radius:24px;font-size:14px}
+.merchant .choice .badge{display:grid;place-items:center;border-radius:100%;background:white;width:28px;height:28px}
+.merchant .badge svg{width:17px;height:17px}
+.merchant .choice[aria-checked=true]{background:#e8eff9;color:#0b2964}
+.merchant .choice[aria-checked=true] .badge{color:var(--blue)}
+.merchant .dot{height:16px;width:16px;border-radius:50%;border:1px solid var(--stroke);background:white;flex:none}
+.merchant .choice .dot,.merchant .tool .tag{margin-inline-start:auto}
+.merchant [aria-checked=true] .dot{border:6px solid #467bde}
+.merchant .tag{display:inline-flex;align-items:center;padding:3px 7px;border-radius:12px;background:#e9ebf1;font-size:10px;color:#30343c;white-space:nowrap}
+.merchant .tag.blue{color:#1159fc;background:#deedff}
+.merchant .tag.green{color:#007b54;background:#def8ed}
+.merchant .sheetDP{margin:auto auto 0;width:min(100%,550px);max-width:none;padding:0 0 calc(18px + env(safe-area-inset-bottom));border:none;border-radius:24px 24px 0 0;max-height:94dvh;color:#151821}
+.merchant .sheetDP::backdrop{background:rgba(10,23,44,.45)}
+.merchant .sheetDP h2{display:flex;align-items:center;padding:6px 10px;border-bottom:1px solid var(--stroke);font-size:16px}
+.merchant .sheetDP h2 button{width:44px;height:44px;display:grid;place-items:center;color:var(--blue)}
+.merchant .sheetDP h2 svg{width:18px}
+.merchant .sheetDP section{padding:18px 20px 0}
+.merchant .sheetDP p{color:#555;font-size:12px}
+.merchant .tool{background:white;border-radius:0;color:#484a4f;border-bottom:1px solid var(--stroke)}
+.merchant .tool:last-of-type{border:0}
+.merchant .tool:disabled{background:white;color:#74777c}
+.merchant .tool:disabled .dot{opacity:.35}
+.merchant .sheetDP .action{margin-top:16px}
+.merchant .fieldWrap{min-height:80px}
+.merchant .fieldDP{position:relative;min-height:56px;border-radius:12px;border:1px solid var(--stroke);padding:6px 12px;display:flex;justify-content:center;flex-direction:column}
+.merchant .fieldDP span{font-size:10px;color:var(--sub)}
+.merchant .fieldDP i{font-style:normal;color:#b21e43}
+.merchant .fieldDP b{font-weight:400;line-height:1.55}
+.merchant .fieldDP.lock{color:var(--sub);background:var(--gray)}
+.merchant .lock:after{content:"⌄";position:absolute;left:16px}
+.merchant .fieldWrap small{font-size:10px;color:var(--sub);padding:0 10px}
+.merchant .searchDP{width:100%;font:inherit;padding:0 16px;height:48px;background:var(--gray);border:none;border-radius:12px}
+.merchant .tabs{display:flex;gap:8px;overflow:auto;scrollbar-width:none;margin:0 -10px;padding:0 10px}
+.merchant .tabs button{font-size:12px;color:var(--muted);padding:8px 11px;white-space:nowrap;border:1px solid var(--stroke);border-radius:20px;min-height:40px}
+.merchant .tabs button[aria-pressed=true]{border-color:var(--blue);background:#edf4ff;color:var(--blue)}
+.merchant .branch{width:100%;text-align:right;border-radius:16px;background:var(--gray);padding:16px;display:flex;flex-direction:column;gap:8px}
+.merchant .branch>div{display:flex;align-items:center;justify-content:space-between;width:100%}
+.merchant .branch small{color:var(--muted);font-size:12px}
+.merchant .branch p{border-top:1px solid #dfe1e7;padding-top:12px;width:100%;font-size:12px}
+#shell.merchant.dashboard,.merchant.dashboard footer{background:var(--gray)}
+.merchant.dashboard main{padding:0 16px 16px;gap:16px}
+.merchant.dashboard .panel{background:white}
+.merchant.dashboard .bar{grid-template-columns:72px 1fr 72px}
+.merchant.dashboard .bar h1{font-size:15px}
+.merchant.dashboard .bar>span:last-child{display:flex;justify-content:space-between}
+.merchant .service{display:flex;gap:10px;align-items:center;width:100%;text-align:right;min-height:56px;border-top:1px solid #f3f4f6;font-size:13px}
+.merchant .service:first-child{border:none}.merchant .service .tag{margin-right:auto}
+.merchant .service svg{height:20px;width:20px}
+.merchant .services{border-radius:16px;background:white;padding:0 16px}
+.merchant .soon{color:#a7a9b0}
+.merchant .toolsDP{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px;padding-top:14px;border:none}
+.merchant .toolsDP>*{font-size:10px;text-align:center;position:relative;display:flex;align-items:center;flex-direction:column;gap:7px}
+.merchant .tileDP{background:var(--gray);display:grid;place-items:center;width:54px;height:54px;border-radius:19px;color:#101551}
+.merchant .tileDP svg{width:25px;height:25px;filter:drop-shadow(2px 3px 0 #b3b7db)}
+.merchant .toolsDP i{font-size:9px;position:absolute;top:-5px;left:0;padding:1px 5px;color:white;background:#545866;border-radius:20px;font-style:normal}
+.merchant .toolsDP .newDP{background:var(--blue)}
+.merchant .toolsDP button{color:#050a43;font-weight:700}
+.merchant .businessDP{display:flex;align-items:center;gap:10px}.merchant .businessDP>div{flex:1}.merchant .businessDP small{font-size:11px;color:#52555c}
+.merchant .businessDP .tileDP{width:44px;height:44px;border-radius:14px}
+.merchant .contractDP{display:flex;align-items:flex-start;gap:10px;background:var(--gray);border-radius:14px;padding:14px}
+.merchant .contractDP input{accent-color:var(--blue);height:20px;width:20px;flex:none}
+.merchant .contractDP span{font-size:13px}
+@media(max-width:380px){.merchant .tabs button{font-size:11px;padding:6px 8px}.merchant.dashboard .bar h1{font-size:13px}}
+
+.merchant .guideDP{display:flex;align-items:center;text-align:right;gap:14px;padding:18px;background:linear-gradient(110deg,#d8e4ff,#e6f4ff);color:#102c6c;border-radius:16px;font-size:12px}
+.merchant .guideDP b{font-size:15px}.merchant .guideDP svg:first-child{height:48px;width:48px;padding:10px;background:#fff;border-radius:16px;color:var(--blue)}.merchant .guideDP svg:last-child{margin-right:auto}
+.merchant .toolsDP .tileDP svg{stroke-width:2.1}
+.merchant .tool:nth-of-type(3){border:none}

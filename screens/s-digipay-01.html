@@ -46,7 +46,7 @@
   </main>
 
   <!-- ===== yes / web / no: one form, different texts ===== -->
-  <main class="app-main" style="padding-top:4px" data-show="yes web no"><section class="glass card stack" data-show="yes"><h2 class="t-2">اتصال حساب قبلی</h2><p class="t-sm c-2">در دیجی‌پی، فروشگاهی را انتخاب کنید که برای این پیج ثبت کرده‌اید.</p><div class="kv"><span class="k">پیج فروشگاه</span><span class="v"><bdi>گالری بهاره</bdi></span></div></section><section class="glass card stack" data-show="web"><h2 class="t-2">فروشگاه اینترنتی دارید؟</h2><p class="t-sm c-2">برای درخواست درگاه، اطلاعات مالک، شبا، مدارک صنفی و اینماد سایت را در دیجی‌پی ثبت کنید.</p><div class="kv"><span class="k">پیج فروشگاه</span><span class="v"><bdi>گالری بهاره</bdi></span></div></section><section class="glass card stack" data-show="no"><h2 class="t-2">ثبت‌نام با پیج اینستاگرام</h2><p class="t-sm c-2">دیجی‌پی برای پیج‌ها لینک پرداخت ارائه می‌کند. اتصال مستقیم به صفحهٔ خرید پردا به تأیید جداگانه نیاز دارد.</p><div class="kv"><span class="k">پیج فروشگاه</span><span class="v"><bdi>گالری بهاره</bdi></span></div></section></main>
+  <main class="app-main" style="padding-top:4px" data-show="yes web no"><section class="glass card stack" data-show="yes"><h2 class="t-2">اتصال حساب قبلی</h2><p class="t-sm c-2">در پنل پذیرندگان دیجی‌پی، از بخش «شعبه‌ها» فروشگاه آنلاین خود را انتخاب کنید.</p><div class="kv"><span class="k">فروشگاه</span><span class="v"><bdi>گالری بهاره</bdi></span></div></section><section class="glass card stack" data-show="web"><h2 class="t-2">فروشگاه اینترنتی دارید؟</h2><p class="t-sm c-2">برای درخواست درگاه، اطلاعات مالک، شبا، مدارک صنفی و اینماد سایت را در دیجی‌پی ثبت کنید.</p><div class="kv"><span class="k">فروشگاه</span><span class="v"><bdi>گالری بهاره</bdi></span></div></section><section class="glass card stack" data-show="no"><h2 class="t-2">ثبت‌نام با پیج اینستاگرام</h2><p class="t-sm c-2">پس از عضویت در دیجی‌پی، از «مدیریت کسب و کار» وارد «شعبه‌ها» شوید. یک فروشگاه آنلاین اضافه کنید و «لینک پرداخت» اینستاگرام را انتخاب کنید. این لینک به‌تنهایی درگاه پردا را فعال نمی‌کند.</p><div class="kv"><span class="k">فروشگاه</span><span class="v"><bdi>گالری بهاره</bdi></span></div></section></main>
 
   <!-- ===== pending: waiting for Torob Pay ===== -->
   <main class="app-main" data-show="pending">
@@ -153,6 +153,13 @@ if(['yes','web','no'].includes(PD.state)){
  a.addEventListener('click',()=>sessionStorage.setItem('merchantKind',PD.state));
 }
 if(PD.state==='pending'){
+ if(sessionStorage.getItem('merchantKind')==='no'){
+ const box=document.querySelector('main[data-show="pending"]');
+ box.querySelector('h2').textContent='اتصال به پردا در انتظار بررسی است';
+ box.querySelector('p').textContent='لینک پرداخت را در پنل دیجی‌پی می‌بینید. استفاده از دیجی‌پی در صفحهٔ خرید پردا نیاز به تأیید جداگانه دارد.';
+ const tl=box.querySelector('.tl');if(tl)tl.innerHTML='<li class="done"><b>ثبت شعبهٔ آنلاین در دیجی‌پی</b></li><li class="on"><b>بررسی اتصال به پردا</b></li><li><b>نمایش به خریدار پس از تأیید</b></li>';
+ }
+
  const check=document.getElementById('recheck-merchant');
  check.addEventListener('click',e=>{
   e.preventDefault();
