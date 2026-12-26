@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><script src="../scope.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>پردا | خانهٔ فروشگاه</title>
+<link rel="stylesheet" href="../fonts.css?v=202612181859">
+<link rel="stylesheet" href="../tokens.css?v=202612181859"><link rel="stylesheet" href="../components.css?v=202612181859">
+<script src="../app.js?v=202612181859"></script>
+<script>// 2026-12-18 final review (#39): once connected (pd-seller.torob), the page opens connected (no explicit ?state=)
+if (!PD.q.get('state') && PD.state === 'main' && (PD.seller.get('torob') || {}).st === 'connected') PD.state = 'connected';</script>
+<style>.proto-bar{display:none!important}</style>
+<link rel="stylesheet" href="../social.css"></head>
+<!-- S-TOROB-01…04 · ترب‌پی. states: main = intro · yes (دارم، برای همین پیج) · web (دارم، برای سایتم) · no (ندارم) · pending (منتظر تأیید ترب‌پی) · connected · refused · error · loading. sheet: sheet-have («برای همین پیج اینستاگرام ترب‌پی دارید؟»), sheet-off (قطع اتصال).
+     Flow/layout: S-CONNECT-01 (hero card, definition rows, one dock primary) for intro and form states; S-CONNECT-02 result page (disc mark, title, text, actions) for pending/connected/refused; sheet-have cards like S-PRODUCTS-01 sheet-add.
+     Copy/features: Torob Pay activation wizard in Parda's own wording. Back: main/results → S-ACCOUNT-05, form states → sheet-have. Reached from S-ACCOUNT-05. -->
+<body><div class="app"><header class="topbar" data-show="main loading">
+    <a class="icon-btn" data-back href="../index.html" aria-label="بازگشت"><span><i data-i="back" class="ic-20"></i></span></a>
+    <h1>خانهٔ فروشگاه</h1><span class="slot"></span>
+  </header><main class="app-main"><section class="glass card dphead"><div class="dpmeta"><span class="dpbrand"><img src="dp.svg" alt="دیجی‌پی"></span><span class="dpstep">فعال‌سازی اختیاری</span></div><h2 class="t-2">هر وقت خواستی ادامه بده</h2><p class="t-sm c-2">برای راه‌اندازی فروشگاه لازم نیست دیجی‌پی رو همین حالا فعال کنی.</p></section><section class="glass list dplist"><button class="li" data-next="choice"><span class="icon-chip sky"><i data-i="card" class="ic-20"></i></span><span class="grow"><span class="t">حساب من، روش‌های پرداخت</span><span class="d">از اینجا می‌تونی سراغ دیجی‌پی برگردی.</span></span><i data-i="chev" class="ic-20"></i></button></section><p class="dpnote"><i data-i="info" class="ic-20"></i><span>دیجی‌پی مستقیم با خودت تسویه می‌کنه. گزارش واریزها رو توی پنل دیجی‌پی می‌بینی.</span></p></main><footer class="dock"><button class="btn btn-primary" data-next="home">بازگشت به خانه<span class="disc"><i data-i="chev"></i></span></button><button class="btn btn-ghost" data-next="end">پایان نمایش</button></footer></div><script src="../social.js"></script></body></html>

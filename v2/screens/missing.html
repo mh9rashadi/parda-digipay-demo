@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><script src="../scope.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>پردا | بررسی پذیرندگی</title>
+<link rel="stylesheet" href="../fonts.css?v=202612181859">
+<link rel="stylesheet" href="../tokens.css?v=202612181859"><link rel="stylesheet" href="../components.css?v=202612181859">
+<script src="../app.js?v=202612181859"></script>
+<script>// 2026-12-18 final review (#39): once connected (pd-seller.torob), the page opens connected (no explicit ?state=)
+if (!PD.q.get('state') && PD.state === 'main' && (PD.seller.get('torob') || {}).st === 'connected') PD.state = 'connected';</script>
+<style>.proto-bar{display:none!important}</style>
+<link rel="stylesheet" href="../social.css"></head>
+<!-- S-TOROB-01…04 · ترب‌پی. states: main = intro · yes (دارم، برای همین پیج) · web (دارم، برای سایتم) · no (ندارم) · pending (منتظر تأیید ترب‌پی) · connected · refused · error · loading. sheet: sheet-have («برای همین پیج اینستاگرام ترب‌پی دارید؟»), sheet-off (قطع اتصال).
+     Flow/layout: S-CONNECT-01 (hero card, definition rows, one dock primary) for intro and form states; S-CONNECT-02 result page (disc mark, title, text, actions) for pending/connected/refused; sheet-have cards like S-PRODUCTS-01 sheet-add.
+     Copy/features: Torob Pay activation wizard in Parda's own wording. Back: main/results → S-ACCOUNT-05, form states → sheet-have. Reached from S-ACCOUNT-05. -->
+<body><div class="app"><header class="topbar" data-show="main loading">
+    <a class="icon-btn" data-back href="../index.html" aria-label="بازگشت"><span><i data-i="back" class="ic-20"></i></span></a>
+    <h1>بررسی پذیرندگی</h1><span class="slot"></span>
+  </header><main class="app-main"><section class="glass card center dpstatus"><div class="disc-result bad"><i data-i="warn" class="ic-20"></i></div><h2 class="t-2">پذیرندگی مطابق پیدا نشد</h2><p class="t-sm c-2">برای این پیج، پذیرندگی فعالی که بتونیم وصل کنیم پیدا نکردیم.</p></section><section class="glass list dplist"><div class="li"><span class="icon-chip peach"><i data-i="instagram" class="ic-20"></i></span><span class="grow"><span class="t">گالری بهاره</span><span class="d"><bdi dir="ltr">@bahare.gallery</bdi></span></span></div><div class="li"><span class="icon-chip mint"><i data-i="help" class="ic-20"></i></span><span class="grow"><span class="t">قبلاً قرارداد بستی؟</span><span class="d">وضعیت این پیج رو در پنل دیجی‌پی بررسی کن.</span></span></div></section></main><footer class="dock"><button class="btn btn-primary" data-next="lookup">بررسی دوباره<span class="disc"><i data-i="chev"></i></span></button><button class="btn btn-ghost" data-next="apply">درخواست پذیرندگی جدید</button></footer></div><script src="../social.js"></script></body></html>
